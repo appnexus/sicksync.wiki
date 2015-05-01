@@ -12,4 +12,19 @@ Each individual sicksync process corresponds to one project on the user's client
 
 Previously, all communication was done between one client and one remote sicksync process. This new design will necessitate the sicksync client being able to send data to multiple remote processes. The remote processes will also need to be able to listen for multiple connections from different running sicksync processes. This constitutes a many-to-many network connection. 
 
- The existing sicksync protocol involves starting the remote sicksync web socket server through an ssh connection. This is accomplished by creating a child process which creates an ssh connection to the remote machine and then starts sicksync-remote. The stdout of this process is then redirected to the stdout of the local sicksync process. This setup inherently enforces a one-to-one relationship of parent to child between the sicksync client and remote. This configuration will not be able to support a many-to-many network model. 
+ The existing sicksync protocol involves starting the remote sicksync web socket server through an ssh connection. A child process creates an ssh connection to the remote machine and then starts sicksync-remote. The stdout of the child process is redirected to the stdout of the local sicksync process. This setup inherently enforces a one-to-one relationship of parent to child between the sicksync client and remote. This configuration will not be able to support a many-to-many network model.
+
+Sicksync 2.0 will daemonize the remote sicksync process. The daemon will act as a web socket server that can receive connections from multiple client sicksync processes. When a user starts the sicksync client, it will ping each of the remote locations of the project and start the daemon if it isn't already running. Next, it will establish a connection to the web socket server daemon and begin sending and receiving messages. On disconnect, the server daemon will check if there are no other connected clients, and if so, will terminate itself (we don't want it to just run forever). 
+
+## Future Outlook
+
+Once sicksync 2.0 is released, there are additional features we would like to implement:
+
+- Allow for optional daemonized sicksync client
+	- `sicksync --daemon` or a flag in the config
+	- Outputs stdout/stderr to log files instead of the terminal
+	- Frees up a terminal window for the user
+	- Potentially lower bandwidth usage due to fewer overall connections (just one per remote machine, instead of one per remote machine per project)
+- Turn off file watching on a big-sync
+	- Will lower the computational intensity of file watching for large changes
+	- Need to check if changes occur between start and finish of big-sync (use chokidar with polling)
