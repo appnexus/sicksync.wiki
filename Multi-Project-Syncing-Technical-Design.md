@@ -1,4 +1,5 @@
-# Sicksync 2.0: Multi-Project Syncing 
+# Sicksync 2.0
+# Multi-Project Syncing 
 
 ## Goal
 
