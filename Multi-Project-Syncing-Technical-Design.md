@@ -25,6 +25,7 @@ Once sicksync 2.0 is released, there are additional features we would like to im
 	- Outputs stdout/stderr to log files instead of the terminal
 	- Frees up a terminal window for the user
 	- Potentially lower bandwidth usage due to fewer overall connections (just one per remote machine, instead of one per remote machine per project)
+	- (Stretch goal) OS level notifications
 - Turn off file watching on a big-sync
 	- Will lower the computational intensity of file watching for large changes
 	- Need to check if changes occur between start and finish of big-sync (use chokidar with polling)
