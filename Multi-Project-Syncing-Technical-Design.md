@@ -1,4 +1,4 @@
-# Multi-Project Syncing 
+# Sicksync 2.0: Multi-Project Syncing 
 
 ## Goal
 
@@ -10,6 +10,6 @@ Each individual sicksync process corresponds to one project on the user's client
 
 ## Protocol
 
-Previously, all communication was done between one client and one remote sicksync process. This new design will necessitate the sicksync client being able to send data to multiple remote processes. The remote processes will also need to be able to listen for multiple connections from different running sicksync processes.
+Previously, all communication was done between one client and one remote sicksync process. This new design will necessitate the sicksync client being able to send data to multiple remote processes. The remote processes will also need to be able to listen for multiple connections from different running sicksync processes. This constitutes a many-to-many network connection. 
 
-The client side will need some kind of supervisor process that coordinates the multiple instances of sicksync. We can only listen on a port with one process. So the supervisor would listen on port 8888 and do all the communication with the remote process(es).The individual sicksync instances on the client would communicate with the supervisor on its own local port (would need to do some kind of port scanning for this).  
+ The existing sicksync protocol involves starting the remote sicksync web socket server through an ssh connection. This is accomplished by creating a child process which creates an ssh connection to the remote machine and then starts sicksync-remote. The stdout of this process is then redirected to the stdout of the local sicksync process. This setup inherently enforces a one-to-one relationship of parent to child between the sicksync client and remote. This configuration will not be able to support a many-to-many network model. 
