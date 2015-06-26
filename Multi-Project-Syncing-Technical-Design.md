@@ -16,6 +16,8 @@ Previously, all communication was done between one client and one remote sicksyn
 
 Sicksync 2.0 will daemonize the remote sicksync process. The daemon will act as a web socket server that can receive connections from multiple client sicksync processes. When a user starts the sicksync client, it will ping each of the remote locations of the project and start the daemon if it isn't already running. Next, it will establish a connection to the web socket server daemon and begin sending and receiving messages. On disconnect, the server daemon will check if there are no other connected clients, and if so, will terminate itself (we don't want it to just run forever). 
 
+![Connection Diagram](https://raw.githubusercontent.com/wiki/appnexus/sicksync/sicksync_connection_diagram.jpg)
+
 ## Future Outlook
 
 Once sicksync 2.0 is released, there are additional features we would like to implement:
