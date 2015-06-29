@@ -8,6 +8,13 @@ The end goal of this feature request for Sicksync is to be able to sync multiple
 
 Each individual sicksync process corresponds to one project on the user's client machine. Each process will watch for changes in one directory subtree. On detecting a change, sicksync will sync that file to each of the destination locations for that project. Projects will support a one-to-many mapping from the client machine to any number of remote machines. 
 
+### Implementation
+The changes to the functionality of sicksync will also entail changes to the way that it's configured. We intend to support two methods of configuration for sicksync 2.0. The first method is done in the style of jshint, where the program first looks in the working directory for a config file, and recurses up the file tree until it finds one. If no config file is found, or the user passes the `-g` (or maybe `-a`; global vs. all) flag, sicksync will use the global config file stored in the user's home directory. 
+
+A config file of the first style will continue to look like existing `.sicksync-config.json` files. This method is intended to give users a per-project configuration for sicksync. A per-project config file should live in its project's top level directory. It contains the same information that  `.sicksync-config.json` currently does, but the format will be slightly different. Instead of storing a just `destinationLocation` and `hostname`, the file will allow for a list of destination objects. Each destination object contains a `hostname` and `destinationLocation` so that you can sync your project to multiple remote machines and directories. 
+
+The second type of config file will contain more information. This config file represents a global store of all of the given sicksync projects on the user's system. It will maintain a list of all the sicksync project locations. When the user starts sicksync in a mode that uses this config, the sicksync process will spawn a number of child processes which each use one of the config files stored for each project. 
+
 ## Protocol
 
 Previously, all communication was done between one client and one remote sicksync process. This new design will necessitate the sicksync client being able to send data to multiple remote processes. The remote processes will also need to be able to listen for multiple connections from different running sicksync processes. This constitutes a many-to-many network connection. 
