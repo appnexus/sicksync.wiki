@@ -23,6 +23,10 @@ When a client sicksync process starts up, it will attempt to connect to the remo
 
 ![Connection Diagram](https://raw.githubusercontent.com/wiki/appnexus/sicksync/sicksync_connection_diagram.jpg)
 
+## Open Questions
+
+Q: How do I get a node process not to exit when it thinks that no further i/o can happen? I'm having problems overall with getting the whole ssh multi-process scheme of getting the remote server started. 
+
 ## Future Outlook
 
 Once sicksync 2.0 is released, there are additional features we would like to implement:
