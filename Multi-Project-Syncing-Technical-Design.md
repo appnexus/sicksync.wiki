@@ -22,6 +22,7 @@ The new design for communication between a remote server and multiple clients wi
 When a client sicksync process starts up, it will attempt to connect to the remote server that it's pointed to. If it can connect, then it establishes two way communication with the server through web sockets and begins the normal process of watching and syncing files. If the server cannot be connected with web sockets, then the client will start an SSH connection with the server. The SSH connection will execute the remote start-daemon script, which in turn spawns the remote-daemon process (the server proper). Once the server is initialized and listening for connections, it will send a message to its parent process. The parent process on receipt of this message will propagate that message through the ssh connection back to the client indicating that the server is ready. Then the start-daemon process will terminate itself, orphaning the remote-daemon process (thus daemonizing it). This ends the ssh connection, and now the client is ready to connect to the server and begin the normal file watching and syncing procedure.  
 
 ![Connection Diagram](https://raw.githubusercontent.com/wiki/appnexus/sicksync/sicksync_connection_diagram.jpg)
+<img src="https://raw.githubusercontent.com/wiki/appnexus/sicksync/sicksync_connection_diagram.jpg" width="1000">
 
 ## Future Outlook
 
