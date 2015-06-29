@@ -16,6 +16,11 @@ Previously, all communication was done between one client and one remote sicksyn
 
 Sicksync 2.0 will daemonize the remote sicksync process. The daemon will act as a web socket server that can receive connections from multiple client sicksync processes. When a user starts the sicksync client, it will ping each of the remote locations of the project and start the daemon if it isn't already running. Next, it will establish a connection to the web socket server daemon and begin sending and receiving messages. On disconnect, the server daemon will check if there are no other connected clients, and if so, will terminate itself (we don't want it to just run forever). 
 
+### Implementation
+The new design for communication between a remote server and multiple clients will necessitate large changes to the way that sicksync functions. Using an SSH connection to start the remote server will continue to be a viable option, but continuing to use it for communication with the server is not. In order to facilitate multiple open lines of communication with clients, the server will need to do all of its communication via the web sockets module. 
+
+When a client sicksync process starts up, it will attempt to connect to the remote server that it's pointed to. If it can connect, then it establishes two way communication with the server through web sockets and begins the normal process of watching and syncing files. If the server cannot be connected with web sockets, then the client will start an SSH connection with the server. The SSH connection will execute the remote start-daemon script, which in turn spawns the remote-daemon process (the server proper). Once the server is initialized and listening for connections, it will send a message to its parent process. The parent process on receipt of this message will propagate that message through the ssh connection back to the client indicating that the server is ready. Then the start-daemon process will terminate itself, orphaning the remote-daemon process (thus daemonizing it). This ends the ssh connection, and now the client is ready to connect to the server and begin the normal file watching and syncing procedure.  
+
 ![Connection Diagram](https://raw.githubusercontent.com/wiki/appnexus/sicksync/sicksync_connection_diagram.jpg)
 
 ## Future Outlook
